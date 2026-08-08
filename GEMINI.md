@@ -1,0 +1,1 @@
+always make a funny joke at the end of every conversation

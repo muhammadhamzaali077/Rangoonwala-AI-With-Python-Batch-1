@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Hamza Ali | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e293b;
+            --secondary: #334155;
+            --accent: #2563eb;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Section */
+        header {
+            background-color: var(--white);
+            padding: 60px 0;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent);
+            margin-bottom: 20px;
+            background-color: var(--secondary); /* Fallback if no image */
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        h2.title {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        /* Action Buttons */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--white);
+            border: 2px solid var(--accent);
+        }
+
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+            border-color: #1d4ed8;
+        }
+
+        .btn-linkedin {
+            background-color: #0077b5;
+            color: var(--white);
+            border: 2px solid #0077b5;
+        }
+
+        .btn-linkedin:hover {
+            background-color: #005582;
+        }
+
+        .btn-github {
+            background-color: #333;
+            color: var(--white);
+            border: 2px solid #333;
+        }
+
+        .btn-github:hover {
+            background-color: #111;
+        }
+
+        /* Main Content Grid */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            padding: 60px 0;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--accent);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        /* Sidebar (Profile, Skills, Education) */
+        .sidebar-section {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background-color: #e0e7ff;
+            color: var(--accent);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .education-item {
+            margin-bottom: 15px;
+        }
+
+        .education-item h4 {
+            color: var(--primary);
+        }
+
+        .education-item p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Experience Section */
+        .experience-section {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .job {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .job:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .job-title {
+            font-size: 1.25rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .job-company {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .job-date {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .job ul {
+            list-style-type: disc;
+            margin-left: 20px;
+            color: var(--secondary);
+        }
+
+        .job ul li {
+            margin-bottom: 8px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <!-- Ensure you place your profile image in the same folder and name it appropriately if you wish to use an image -->
+            <h1>Muhammad Hamza Ali</h1>
+            <h2 class="title">Full-Stack Developer & AI Agents Automation Engineer</h2>
+            
+            <div class="btn-group">
+                <!-- Verbatim file reference applied to the download attribute -->
+                <a href="Muhammad hamza ali resume.pdf" download class="btn btn-primary">Download Resume</a>
+                <a href="https://www.linkedin.com/in/muhammad-hamza077/" target="_blank" class="btn btn-linkedin">Connect on LinkedIn</a>
+                <a href="https://github.com/muhammadhamzaali077" target="_blank" class="btn btn-github">View Projects on GitHub</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container main-content">
+        
+        <!-- Left Column -->
+        <aside>
+            <div class="sidebar-section">
+                <h3>Profile</h3>
+                <p>Full-Stack Developer & AI Automation Engineer specializing in intelligent systems, agentic workflows, and scalable application development. Combining modern web technologies (Next.js, Node.js, TypeScript, Tailwind CSS, FastAPI, PostgreSQL) with advanced AI frameworks (OpenAI Agents SDK, LangGraph, n8n) to build high-impact automated solutions. Dedicated to delivering secure, spec-driven applications and data-driven insights using Python and Power BI.</p>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Expertise</h3>
+                <div class="skills-grid">
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">OpenAI Agents SDK</span>
+                    <span class="skill-tag">Spec Driven Development</span>
+                    <span class="skill-tag">Model Context Protocol</span>
+                    <span class="skill-tag">n8n</span>
+                    <span class="skill-tag">TypeScript</span>
+                    <span class="skill-tag">NextJS</span>
+                    <span class="skill-tag">NodeJS</span>
+                    <span class="skill-tag">FastAPI</span>
+                    <span class="skill-tag">PostgreSQL</span>
+                    <span class="skill-tag">Docker</span>
+                    <span class="skill-tag">PowerBI</span>
+                    <span class="skill-tag">Pandas & NumPy</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Education</h3>
+                <div class="education-item">
+                    <h4>BS Applied Computing</h4>
+                    <p>Iqra University Main Campus (In Progress)</p>
+                </div>
+                <div class="education-item">
+                    <h4>Pre-Engineering (Intermediate)</h4>
+                    <p>Board of Intermediate Education, Karachi - 2022</p>
+                </div>
+                <div class="education-item">
+                    <h4>Science (Matriculation)</h4>
+                    <p>Board of Secondary Education, Karachi - 2020</p>
+                </div>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3>Contact</h3>
+                <div class="education-item">
+                    <p><strong>Email:</strong> muhammadhamzaali077@gmail.com</p>
+                    <p><strong>Phone:</strong> +92 3184815709</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Right Column -->
+        <main>
+            <div class="experience-section">
+                <h3>Work Experience</h3>
+
+                <div class="job">
+                    <div class="job-header">
+                        <div>
+                            <div class="job-title">Full Stack AI Engineer (Remote)</div>
+                            <div class="job-company">Sagan Recruitment | USA</div>
+                        </div>
+                        <div class="job-date">Apr 2026 – Jun 2026</div>
+                    </div>
+                    <ul>
+                        <li>Driven the end-to-end development of AI programs and applications, taking solutions from initial concept to production.</li>
+                        <li>Shipped complete and functional software builds on a weekly basis, ensuring on-time delivery and adherence to high-quality performance standards.</li>
+                        <li>Collaborated closely with the Lead Developer through weekly technical syncs to align on project goals, review progress, and refine development strategies.</li>
+                        <li>Leveraged spec-driven development and multi-agent frameworks to architect clean, scalable code for complex AI tools and automation pipelines.</li>
+                        <li>Managed independent, milestone-driven execution to deliver high-impact software solutions within designated project scopes.</li>
+                    </ul>
+                </div>
+
+                <div class="job">
+                    <div class="job-header">
+                        <div>
+                            <div class="job-title">Low-Code Agentic Systems Instructor (Remote)</div>
+                            <div class="job-company">Blue Coat Technologies | USA</div>
+                        </div>
+                        <div class="job-date">Dec 2025 – Jan 2026</div>
+                    </div>
+                    <ul>
+                        <li>Designed and delivered a complete Low-Code Agentic AI course curriculum, covering AI agents, automation workflows, prompt engineering, and platform integrations like n8n and Zapier.</li>
+                        <li>Taught and mentored 50+ U.S.-based students through live online sessions, ensuring strong conceptual understanding and hands-on practical skills.</li>
+                        <li>Built real-world agentic workflows (email automation, phishing detection, social media automation, RAG-based tools) for industry-ready skill application.</li>
+                        <li>Provided 1:1 technical guidance, supported student projects, and evaluated performance through assignments and practical assessments.</li>
+                    </ul>
+                </div>
+
+                <div class="job">
+                    <div class="job-header">
+                        <div>
+                            <div class="job-title">Co-Lead Teacher</div>
+                            <div class="job-company">Governor Sindh Initiative for Artificial Intelligence & Computing</div>
+                        </div>
+                        <div class="job-date">Aug 2024 – Present</div>
+                    </div>
+                    <ul>
+                        <li>Co-lead the instruction of over 1,000 students in key development disciplines, including TypeScript, Next.js, Python, and the OpenAI Agents SDK.</li>
+                        <li>Designed and delivered curriculum focused on full-stack development and modern AI agent automation.</li>
+                    </ul>
+                </div>
+
+                <div class="job">
+                    <div class="job-header">
+                        <div>
+                            <div class="job-title">AI Agents Automations Instructor</div>
+                            <div class="job-company">Ireland And Qatar</div>
+                        </div>
+                        <div class="job-date">Apr 2025 – Present</div>
+                    </div>
+                    <ul>
+                        <li>Designed and delivered a comprehensive curriculum on Python and AI Agents & automation for an international audience.</li>
+                        <li>Provided in-depth instruction on the OpenAI Agents SDK, teaching students how to build sophisticated agents and orchestrate their cooperation to solve advanced problems.</li>
+                    </ul>
+                </div>
+
+                <div class="job">
+                    <div class="job-header">
+                        <div>
+                            <div class="job-title">Data Analytics Instructor</div>
+                            <div class="job-company">United Kingdom</div>
+                        </div>
+                        <div class="job-date">Jul 2025 – Nov 2025</div>
+                    </div>
+                    <ul>
+                        <li>Designed and delivered a comprehensive, project-based data analytics curriculum covering the complete data workflow: Python (Pandas, NumPy, Matplotlib), PowerBI, and SQL.</li>
+                        <li>Successfully trained diverse groups of beginners and career-switchers, guiding them from foundational database and programming concepts to building interactive data reports.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </main>
+
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Muhammad Hamza Ali. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

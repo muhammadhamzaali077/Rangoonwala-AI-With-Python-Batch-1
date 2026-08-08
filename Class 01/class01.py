@@ -1,0 +1,10 @@
+print("This is class 01 of python with AI.")
+print("This is class 01 of python with AI.")
+print("This is class 01 of python with AI.")
+print("This is class 01 of python with AI.") # 2 hours
+print("This is class 01 of python with AI.")
+print("This is class 01 of python with AI.")
+print("This is class 01 of python with AI.")
+prnt("This is class 01 of python with AI.")
+print("This is class 01 of python with AI.")
+print("This is class 01 of python with AI.")
